@@ -15,8 +15,8 @@
 // ─────────────────────────────────────────
 // CONFIG WIFI (Mode AP — le robot crée son propre réseau)
 // ─────────────────────────────────────────
-const char* AP_SSID     = "RobotTank";
-const char* AP_PASSWORD = "12345678";   // min 8 caractères
+const char* AP_SSID     = "Robot_Tank_pas_touche!";
+const char* AP_PASSWORD = "12tank3490";   // min 8 caractères
 
 // ─────────────────────────────────────────
 // BROCHES MOTEURS (PWM vers Dual ESC)
