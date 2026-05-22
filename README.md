@@ -1,93 +1,179 @@
-# Groupe de brouar_l 1076354
+<div align="center">
 
+<!-- Remplace ce placeholder par ton GIF/photo principal du tank -->
+<img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDVjanZqZHRhOXA0aHNubmMxYm8wajNjNnNsc2J4Mnh2czB4MzEyaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rTLjwB6zOxV9S/giphy.gif" width="450">
 
+<br/>
 
-## Getting started
+# 🦾 Robot-Tank — Pilotage FPV via ESP32-CAM
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+**TIC-RBT1 · Projet 2 · ETNA**
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+![ESP32](https://img.shields.io/badge/ESP32-CAM-E7352C?style=flat-square&logo=espressif&logoColor=white)
+![Language](https://img.shields.io/badge/Language-C%2B%2B-blue?style=flat-square&logo=cplusplus)
+![Interface](https://img.shields.io/badge/Interface-HTTP%20Web%20UI-informational?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Fonctionnel-brightgreen?style=flat-square)
+![Rendu](https://img.shields.io/badge/Rendu-Mai%202026-orange?style=flat-square)
 
-## Add your files
+</div>
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+---
+
+## 👥 Équipe
+
+<table>
+  <tr>
+    <td valign="middle">
+      <strong>Module :</strong> TIC-RBT1 &nbsp;·&nbsp; <strong>Rendu :</strong> Mai 2026<br/>
+      <strong>Co-Labs ETNA</strong> · Groupe de 4<br/><br/>
+      <code>corde_t</code><br/>
+      <code>judea_d</code><br/>
+      <code>kingki_n</code><br/>
+      <code>brouar_l</code>
+    </td>
+    <td valign="middle" align="center">
+  <br>
+  <img src="https://i.pinimg.com/originals/f3/8d/8d/f38d8ddde751b734217a16e45ec81ca9.gif" width="300">
+</td>
+  </tr>
+</table>
+---
+
+## 🎯 Présentation
+
+Ce projet consiste en la construction et la programmation d'un **tank téléopéré en FPV** (_First Person View_) à base d'ESP32-CAM. Le robot est piloté sans fil via une interface web embarquée, accessible depuis n'importe quel navigateur connecté au réseau WiFi du tank.
+
+L'ESP32-CAM gère simultanément deux tâches critiques :
 
 ```
-cd existing_repo
-git remote add origin https://rendu-git.etna-alternance.net/module-10145/activity-54477/group-1076354.git
-git branch -M main
-git push -uf origin main
+┌─────────────────────────────────────────┐
+│  ESP32-CAM                              │
+│                                         │
+│  Core 0 → Streaming vidéo (OV2640)     │
+│  Core 1 → Serveur HTTP (commandes)     │
+└─────────────────────────────────────────┘
 ```
 
-## Integrate with your tools
+Les commandes reçues (`/forward`, `/backward`, `/left`, `/right`, `/stop`) sont traduites en signaux **PWM** envoyés au variateur double (ESC), qui pilote les deux moteurs DC des chenilles indépendamment.
 
-* [Set up project integrations](https://rendu-git.etna-alternance.net/module-10145/activity-54477/group-1076354/-/settings/integrations)
+---
 
-## Collaborate with your team
+## 🧩 Composants
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Composant                    | Quantité | Rôle                                                 |
+| ---------------------------- | -------- | ---------------------------------------------------- |
+| ESP32-CAM                    | 1        | Cerveau : WiFi, serveur HTTP, flux vidéo FPV         |
+| Module de programmation USB  | 1        | Interface de téléversement du code                   |
+| Châssis tank avec chenilles  | 1        | Structure mécanique tout-terrain                     |
+| Moteurs DC                   | 2        | Propulsion chenille gauche et chenille droite        |
+| Dual ESC (variateur double)  | 1        | Contrôle vitesse & sens des moteurs via PWM          |
+| Régulateur de tension LM2596 | 1        | Abaisse la tension batterie à 5V stable pour l'ESP32 |
+| Batterie LiPo                | 1        | Alimentation principale du système                   |
+| Visserie M3 / M3.5           | ~50      | Fixation mécanique de l'ensemble                     |
+| Inserts filetés              | 13       | Fixation dans les pièces imprimées 3D                |
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## 🔌 Schéma de câblage
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+<img src="./assets/schema_cablage.png" width="450">
 
-***
+> Le schéma est également disponible dans le fichier `schema_cablage.pdf` inclus dans le dépôt.
 
-# Editing this README
+### Vue d'ensemble
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```
+Batterie LiPo
+    │
+    ├──► ESC (alimentation moteurs)
+    │        ├── Moteur gauche
+    │        └── Moteur droit
+    │
+    └──► LM2596 (régulateur 5V)
+             └──► ESP32-CAM (5V / GND)
+                      ├── GPIO → Signal PWM ESC canal gauche
+                      └── GPIO → Signal PWM ESC canal droit
+```
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 🖥️ Interface Web UI
 
-## Name
-Choose a self-explaining name for your project.
+L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqué** dans le sketch. Elle est accessible depuis n'importe quel navigateur sur le réseau du tank.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Fonctionnalités :**
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- Flux vidéo en temps réel
+- 5 boutons de direction : ↑ ↓ ← → ⏹
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### ESP32-CAM → ESC
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+| Broche ESP32-CAM | Canal ESC    | Rôle                       |
+| ---------------- | ------------ | -------------------------- |
+| GPIO 14          | Canal gauche | Signal PWM chenille gauche |
+| GPIO 15          | Canal droit  | Signal PWM chenille droite |
+| GND              | GND ESC      | Masse commune              |
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### LM2596 → ESP32-CAM
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+| Sortie LM2596 | Broche ESP32-CAM |
+| ------------- | ---------------- |
+| +5V           | 5V               |
+| GND           | GND              |
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+> ⚠️ Régler le LM2596 à **5V exactement** avant de connecter l'ESP32-CAM — vérifier à la multimètre. Une tension supérieure à 5,5V peut endommager irrémédiablement le module.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 🚀 Installation & déploiement
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Prérequis
 
-## License
-For open source projects, say how it is licensed.
+- [Arduino IDE](https://www.arduino.cc/en/software) 2.x
+- Package ESP32 installé via le Boards Manager (`https://espressif.github.io/arduino-esp32/package_esp32_index.json`)
+- Bibliothèque `esp32-camera` (incluse dans le package ESP32)
+- Module de programmation USB branché sur l'ESP32-CAM
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Téléversement
+
+```bash
+# 1. Cloner le dépôt
+git clone https://rendu-git.etna-alternance.net/module-10145/activity-54477/group-1076354
+
+# 2. Ouvrir Server.ino dans l'Arduino IDE
+
+# 3. Sélectionner la carte
+# Outils → Type de carte → AI Thinker ESP32-CAM
+
+# 4. Configurer le SSID/mot de passe WiFi dans le sketch
+
+# 5. Brancher le module de programmation USB
+#    → Mettre GPIO0 à GND pendant le téléversement (mode flash)
+
+# 6. Téléverser — Ctrl+U
+
+# 7. Après téléversement : débrancher GPIO0 de GND, appuyer sur Reset
+
+# 8. Ouvrir le moniteur série à 115200 baud pour récupérer l'adresse IP
+```
+
+---
+
+## ⚡ Difficultés rencontrées
+
+- **Armement de l'ESC** : sans envoi du signal neutre au démarrage, l'ESC restait bloqué en sécurité. Résolution en ajoutant une séquence d'initialisation PWM dans le `setup()`.
+- **Inserts filetés** : température trop élevée du fer à souder entraînant une déformation des pièces imprimées. Résolution en travaillant à ~200°C avec des appuis courts et répétés plutôt qu'un seul appui prolongé.
+- **Conflit streaming / HTTP** : le flux vidéo et le serveur de commandes se bloquaient mutuellement. Résolution en assignant le streaming et les commandes à deux tâches distinctes via `xTaskCreatePinnedToCore()`.
+
+---
+
+<div align="center">
+<img src="https://media1.tenor.com/m/ooCTXobZwPwAAAAd/tank-meme.gif"  width="450">
+
+_Projet réalisé au Co-Labs ETNA · Module TIC-RBT1 · Mai 2026_
+
+`corde_t` · `judea_d` · `kingki_n` · `brouar_l`
+
+</div>
