@@ -37,6 +37,7 @@
 </td>
   </tr>
 </table>
+
 ---
 
 ## 🎯 Présentation
@@ -49,8 +50,8 @@ L'ESP32-CAM gère simultanément deux tâches critiques :
 ┌─────────────────────────────────────────┐
 │  ESP32-CAM                              │
 │                                         │
-│  Core 0 → Streaming vidéo (OV2640)     │
-│  Core 1 → Serveur HTTP (commandes)     │
+│  Core 0 → Streaming vidéo (OV2640)      │
+│  Core 1 → Serveur HTTP (commandes)      │
 └─────────────────────────────────────────┘
 ```
 
@@ -139,9 +140,6 @@ L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqu�
 ### Téléversement
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://rendu-git.etna-alternance.net/module-10145/activity-54477/group-1076354
-
 # 2. Ouvrir Server.ino dans l'Arduino IDE
 
 # 3. Sélectionner la carte
@@ -152,7 +150,7 @@ git clone https://rendu-git.etna-alternance.net/module-10145/activity-54477/grou
 # 5. Brancher le module de programmation USB
 #    → Mettre GPIO0 à GND pendant le téléversement (mode flash)
 
-# 6. Téléverser — Ctrl+U
+# 6. Téléverser - Ctrl+U
 
 # 7. Après téléversement : débrancher GPIO0 de GND, appuyer sur Reset
 
