@@ -21,16 +21,22 @@
 
 ## 👥 Équipe
 
-| Login      |
-| ---------- |
-| `corde_t`  |
-| `judea_d`  |
-| `kingki_n` |
-| `brouar_l` |
-
-> **Module** : TIC-RBT1 — **Date de rendu** : Mai 2026  
-> **Co-Labs ETNA** · Groupe de 4
-
+<table>
+  <tr>
+    <td valign="middle">
+      <strong>Module :</strong> TIC-RBT1 &nbsp;·&nbsp; <strong>Rendu :</strong> Mai 2026<br/>
+      <strong>Co-Labs ETNA</strong> · Groupe de 4<br/><br/>
+      <code>corde_t</code><br/>
+      <code>judea_d</code><br/>
+      <code>kingki_n</code><br/>
+      <code>brouar_l</code>
+    </td>
+    <td valign="middle" align="center">
+  <br>
+  <img src="https://i.pinimg.com/originals/f3/8d/8d/f38d8ddde751b734217a16e45ec81ca9.gif" width="300">
+</td>
+  </tr>
+</table>
 ---
 
 ## 🎯 Présentation
@@ -88,6 +94,19 @@ Batterie LiPo
                       ├── GPIO → Signal PWM ESC canal gauche
                       └── GPIO → Signal PWM ESC canal droit
 ```
+
+---
+
+## 🖥️ Interface Web UI
+
+L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqué** dans le sketch. Elle est accessible depuis n'importe quel navigateur sur le réseau du tank.
+
+**Fonctionnalités :**
+
+- Flux vidéo en temps réel
+- 5 boutons de direction : ↑ ↓ ← → ⏹
+
+---
 
 ### ESP32-CAM → ESC
 
