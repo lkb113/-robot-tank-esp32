@@ -161,9 +161,9 @@ L'interface est servie directement par l'ESP32-CAM sous forme de **HTML embarqu�
 
 ## ⚡ Difficultés rencontrées
 
-- **Armement de l'ESC** : sans envoi du signal neutre au démarrage, l'ESC restait bloqué en sécurité. Résolution en ajoutant une séquence d'initialisation PWM dans le `setup()`.
-- **Inserts filetés** : température trop élevée du fer à souder entraînant une déformation des pièces imprimées. Résolution en travaillant à ~200°C avec des appuis courts et répétés plutôt qu'un seul appui prolongé.
-- **Conflit streaming / HTTP** : le flux vidéo et le serveur de commandes se bloquaient mutuellement. Résolution en assignant le streaming et les commandes à deux tâches distinctes via `xTaskCreatePinnedToCore()`.
+- **Moteur défectueux** : un des moteurs s'est révélé défaillant une fois la phase d'assemblage complètement terminée. Résolution par le démontage intégral de la structure afin de procéder à son remplacement par un composant fonctionnel, suivi d'un réassemblage complet.
+- **Incohérence des mouvements** : les déplacements physiques du robot ne correspondaient pas aux directions envoyées depuis les flèches de l'interface web. Résolution par la réassignation des commandes dans la logique du code pour synchroniser parfaitement l'interface et les moteurs.
+- **Incompatibilité de la visserie** : les vis fournies dans les paquets d'origine n'avaient pas les dimensions requises pour assembler correctement certaines pièces spécifiques de la structure. Résolution par la recherche et l'utilisation de vis alternatives adaptées pour garantir une fixation solide.
 
 ---
 
